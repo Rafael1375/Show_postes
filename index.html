@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio de Proyectos Luminosos</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: linear-gradient(90deg, #0d47a1, #1976d2);
+    padding: 25px;
+    text-align: center;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background: #1e293b;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.numero {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #2563eb;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.video-wrapper {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: black;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.card h2 {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #38bdf8;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal video {
+    max-height: 90%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Portafolio de Proyectos Luminosos</h1>
+</header>
+
+<div class="contenedor" id="contenedor"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="cerrarModal()">
+    <video id="videoModal" controls autoplay></video>
+</div>
+
+<script>
+const shows = [
+{nombre:"Arcoiris con click", archivo:"arcoiris-con-click.mp4"},
+{nombre:"Arcoiris", archivo:"arcoiris.mp4"},
+{nombre:"Bastón de gengibre", archivo:"baston-gengibre.mp4"},
+{nombre:"BPM", archivo:"bpm.mp4"},
+{nombre:"Bucle neopixeles", archivo:"bucle-neopixeles.mp4"},
+{nombre:"Cambio aleatorio", archivo:"cambio-aleatorio.mp4"},
+{nombre:"Ciclon rebote", archivo:"ciclon-rebote.mp4"},
+{nombre:"Ciclon meteorito", archivo:"ciclon-meteorito.mp4"},
+{nombre:"Confeti", archivo:"confeti.mp4"},
+{nombre:"Fuego", archivo:"fuego.mp4"},
+{nombre:"Fusion 3", archivo:"fusion-3.mp4"},
+{nombre:"Fusion hacia abajo", archivo:"fusion-hacia-abajo.mp4"},
+{nombre:"Juggle", archivo:"juggle.mp4"},
+{nombre:"Llenado batería", archivo:"llenado-bateria.mp4"},
+{nombre:"Llenado color específico", archivo:"llenado-color-especifico.mp4"},
+{nombre:"Llenado color aleatorio", archivo:"llenado-color-aleatorio.mp4"},
+{nombre:"Olas", archivo:"olas.mp4"},
+{nombre:"Paleta de colores", archivo:"paleta-colores.mp4"},
+{nombre:"Rotación meteorito", archivo:"rotacion-meteorito.mp4"},
+{nombre:"Sinelon", archivo:"sinelon.mp4"},
+{nombre:"Temperatura de color", archivo:"temperatura-color.mp4"},
+{nombre:"Tetris", archivo:"tetris.mp4"},
+{nombre:"Transición neopixeles", archivo:"transicion-neopixeles.mp4"}
+];
+
+const contenedor = document.getElementById("contenedor");
+
+shows.forEach((show, i) => {
+    contenedor.innerHTML += `
+    <div class="card" onclick="abrirModal('videos/${show.archivo}')">
+        <div class="numero">SHOW ${String(i+1).padStart(2,'0')}</div>
+        <div class="video-wrapper">
+            <video muted loop playsinline preload="metadata">
+                <source src="videos/${show.archivo}" type="video/mp4">
+            </video>
+        </div>
+        <h2>${show.nombre}</h2>
+    </div>`;
+});
+
+// AUTOPLAY SOLO EN PANTALLA
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.play();
+        } else {
+            entry.target.pause();
+        }
+    });
+});
+
+setTimeout(() => {
+    document.querySelectorAll("video").forEach(video => observer.observe(video));
+}, 500);
+
+// MODAL
+function abrirModal(src) {
+    const modal = document.getElementById("modal");
+    const video = document.getElementById("videoModal");
+    video.src = src;
+    modal.style.display = "flex";
+}
+
+function cerrarModal() {
+    const modal = document.getElementById("modal");
+    const video = document.getElementById("videoModal");
+    video.pause();
+    modal.style.display = "none";
+}
+</script>
+
+</body>
+</html>
